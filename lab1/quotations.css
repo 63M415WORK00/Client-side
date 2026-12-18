@@ -1,0 +1,9 @@
+q {
+  color: blue;
+  font-style: italic;
+  background-color: lightyellow;
+}
+
+q:hover {
+  color: red;
+}
