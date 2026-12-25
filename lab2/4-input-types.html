@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+    <title>Fieldset and Legend</title>
+
+    <link rel="stylesheet" href="main.css" />
+</head>
+
+<body>
+    <form action="#" method="get" id="contact">
+        <fieldset>
+            <legend>Input types</legend>
+
+            <!-- password -->
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password">
+
+            <!-- email -->
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email">
+
+            <!-- telephone -->
+            <label for="tel">Tel.</label>
+            <input type="tel" name="tel" id="tel">
+
+            <!-- URL -->
+            <label for="">URL</label>
+            <input type="url" name="url" id="url">
+
+            <!-- Example -->
+             <!-- 
+            ใช้กับ URL ไม่ได้
+            www.example
+             -->
+
+            <!-- Search -->
+            <label for="">Search</label>
+            <input type="search" name="search" id="search" />
+
+            <!-- Number -->
+            <label for="">Number</label>
+            <input type="number" name="number" id="number" />
+
+            <label>Age</label>
+            <input type="number" name="age" id="age" min="0" max="121" />
+
+            <label>Value</label>
+                <input type="number" name="value" id="value" min="0" max="100" step="0.01" /> 
+                <!-- step="any" : เขียนได้ไม่จำกัด -->
+
+        </fieldset>
+        <input type="submit" value="Sign up now!" />
+    </form>
+</body>
+
+</html>

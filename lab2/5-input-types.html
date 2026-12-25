@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+  <title>Fieldset and Legend</title>
+
+  <link rel="stylesheet" href="main.css" />
+</head>
+
+<body>
+  <form action="#" method="get" id="contact">
+    <fieldset>
+      <!-- File -->
+      <label>File</label>
+      <input type="file" name="file" id="file" />
+
+      <!-- select files
+        การเลือกไฟล์ PDF
+        accept=".pdf"
+        
+        เลือก JPG, PNG
+        accept=".pdf, .png"
+
+        เลือกไฟล์ภาพ
+        accept="image/*"
+
+        เลือกไฟล์วีดีโอ
+        accept="video/*"
+
+        เลือกไฟล์เสียง
+        accept="audio/*"
+
+        เลือกหลายไฟล์
+        multiple
+
+        -->
+
+      <label>Color</label>
+      <input type="color" name="color" id="color" value="#0526b 7" />
+
+      <!-- Date 
+         default format: YYYY-MM-DD -->
+      <label>Date</label>
+      <input type="date" name="date" id="date" />
+
+      <label>Time</label>
+      <input type="time" name="time" id="time" />
+
+      <!-- datetimelocal -->
+      <label>DateTimeLocal</label>
+      <input type="datetime-local" name="datetime-local" id="datetime-local" min="2020-00-01T00:00"
+        max="2026-12-31T23:59" />
+
+      <!-- Week
+         1 ปีมี 52/53 สัปดาห์
+         เริ่มวันจันทร์สิ้นนสุดวันอาทิตย์
+         ISO 8601 -->
+      <label>Week</label>
+      <input type="week" name="week" id="week" value="2026-W01" min="2026-W53" />
+
+      <!-- Month
+         YYYY-MM example: 2026-01 -->
+      <label>Month</label>
+      <input type="month" name="month" id="month" value="2026-12" min="2026-01" max="2026-12" step="3" />
+
+      <!-- Range -->
+      <label>Range</label>
+      <input type="range" name="range" id="range" value="50" min="0" max="100" step="2" />
+
+      <!-- Check box -->
+      <fieldset>
+        <legend>Check box</legend>
+
+        <input type="checkbox" name="checkbox" id="checkbox" value="cone" />
+        <label for="checkbox">One</label>
+        <input type="checkbox" name="checkbox" id="checkbox" value="cone" />
+        <label for="checkbox">Two</label>
+      </fieldset>
+      <fieldset>
+        <legend>Redio</legend>
+
+        <input type="redio" name="redio" id="redio" value="cone" />
+        <label for="redio1">One</label>
+        <input type="redio" name="redio" id="redio" value="cone" />
+        <label for="redio2">Two</label>
+      </fieldset>
+
+      <label>Submit</label>
+      <input type="submit" name="submit" id="submit" />
+
+      <label>Reset</label>
+      <input type="reset" name="reset" id="reset" />
+      
+      <label for="image">Image</label>
+      <input type="image" name="image" id="image" src="pine-apple-btn.png" />
+    </fieldset>
+  </form>
+</body>
+
+</html>

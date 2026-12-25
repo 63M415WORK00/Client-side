@@ -1,0 +1,226 @@
+/* 5-input-types.html — ใช้กับ <form id="contact"> */
+#contact, #contact * {
+  box-sizing: border-box;
+}
+
+#contact {
+  --accent: #006c69;
+  --edge: #9aacbc;
+  --control-height: 2.875rem;
+
+  max-width: 44rem;
+  margin: 2rem auto;
+  padding: 0 .75rem;
+  font: 1rem/1.5 Lato, "Segoe UI", Arial, sans-serif;
+  color: #19354b;
+  accent-color: var(--accent);
+}
+
+#contact fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.5rem 1.5rem;
+  border: 1px solid #bccbd8;
+  border-radius: .875rem;
+  background: white;
+}
+
+#contact legend {
+  max-width: 100%;
+  padding: 0 .5rem;
+  color: #164761;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* จอกว้าง: label ทางซ้ายและ input ทางขวา เรียงตามลำดับ HTML */
+#contact > fieldset {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+#contact label {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#contact input {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* 1. ช่องข้อความ ตัวเลข วันที่และเวลา รวมถึง text ที่ไม่ได้ระบุ type */
+#contact input:not([type]),
+#contact input[type="text"],
+#contact input[type="password"],
+#contact input[type="email"],
+#contact input[type="tel"],
+#contact input[type="url"],
+#contact input[type="search"],
+#contact input[type="number"],
+#contact input[type="date"],
+#contact input[type="time"],
+#contact input[type="datetime-local"],
+#contact input[type="week"],
+#contact input[type="month"],
+#contact input[type="file"] {
+  width: 100%;
+  height: var(--control-height);
+  padding: .5rem .75rem;
+  border: 1px solid var(--edge);
+  border-radius: .5rem;
+  background: white;
+}
+
+/* 2. เลือกไฟล์ เว้นพื้นที่สำหรับชื่อไฟล์ */
+#contact input[type="file"] {
+  padding: .25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+#contact input::file-selector-button {
+  height: 100%;
+  margin-right: .625rem;
+  padding: 0 .75rem;
+  border: 0;
+  border-radius: .3rem;
+  background: #e2f3f1;
+  color: #005b59;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#contact input::file-selector-button:hover {
+  background: #cdeae7;
+}
+
+/* 3. คงตัวเลือกสีและแถบเลื่อนของเบราว์เซอร์ */
+#contact input[type="color"] {
+  width: 5rem;
+  height: var(--control-height);
+  padding: .25rem;
+  border: 1px solid var(--edge);
+  border-radius: .5rem;
+  background: white;
+  cursor: pointer;
+}
+
+#contact input[type="range"] {
+  width: 100%;
+  height: 2rem;
+  cursor: pointer;
+}
+
+/* 4. fieldset ย่อย: ให้แต่ละตัวเลือกอยู่ติดกับ label ของตน */
+#contact fieldset fieldset {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  align-items: center;
+  column-gap: .625rem;
+  padding: .25rem 1rem .625rem;
+  border-color: #c9d7e1;
+  border-radius: .625rem;
+}
+
+#contact fieldset fieldset legend {
+  padding: 0 .375rem;
+  font-size: 1rem;
+}
+
+#contact fieldset fieldset label {
+  padding: .625rem 0;
+  font-weight: 400;
+}
+
+#contact input[type="checkbox"],
+#contact input[type="radio"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  cursor: pointer;
+}
+
+/* 5. ปุ่มต่าง ๆ */
+#contact input[type="submit"],
+#contact input[type="button"],
+#contact input[type="reset"] {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: .5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: .5rem;
+  background: #fff;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#contact input[type="submit"] {
+  background: var(--accent);
+  color: white;
+}
+
+#contact input[type="reset"] {
+  color: #435569;
+  background: #f4f7fa;
+  border-color: var(--edge);
+}
+
+#contact input[type="submit"]:hover { background: #005351; }
+#contact input[type="button"]:hover { background: #e2f3f1; }
+#contact input[type="reset"]:hover { background: #e4ebf1; }
+
+/* ไม่ยืดรูปสับปะรดจนเสียสัดส่วน */
+#contact input[type="image"] {
+  justify-self: start;
+  width: auto;
+  height: auto;
+  max-height: 5rem;
+  object-fit: contain;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+
+/* 6. ซ่อนข้อความ Hidden ที่ครอบ input แต่ไม่เปลี่ยนข้อมูลที่ส่ง */
+#contact label:has(> input[type="hidden"]),
+#contact input[type="hidden"],
+#contact br {
+  display: none;
+}
+
+#contact input:focus {
+  outline: 3px solid #007977;
+  outline-offset: 2px;
+}
+
+#contact input:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+/* จอเล็ก: วาง label ไว้เหนือช่องกรอก */
+@media (max-width: 36rem) {
+  #contact {
+    margin: 1rem auto;
+    padding: 0 .25rem;
+  }
+
+  #contact > fieldset {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .375rem;
+    padding: .875rem;
+  }
+
+  #contact > fieldset > label:not(:first-of-type),
+  #contact fieldset fieldset {
+    margin-top: .75rem;
+  }
+}
